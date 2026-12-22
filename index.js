@@ -110,7 +110,13 @@
         if (narrow.matches && o) $('cl').focus();
         else if (wasOpen) $('mn').focus();
     }
-    var GEMINI_MODELS = ['gemini-4-hydrogen', 'gemini-3.5-flash-lite'], geminiKey = '';
+    var GEMINI_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
+    var geminiKey = '';
+    try { geminiKey = (localStorage.getItem('bee_gemini_key') || '').trim(); } catch (e) { geminiKey = ''; }
+    function rememberGeminiKey(key) {
+        geminiKey = (key || '').trim();
+        try { if (geminiKey) localStorage.setItem('bee_gemini_key', geminiKey); else localStorage.removeItem('bee_gemini_key'); } catch (e) { }
+    }
     var geminiMessages = {
         uz: { prompt: 'Gemini API kalitingizni kiriting:', key: 'Gemini API kalitini tekshiring.', empty: 'Gemini bo‘sh javob qaytardi.', unavailable: 'Gemini hozir band (503). Birozdan keyin qayta urinib ko‘ring.', network: 'Gemini bilan aloqa o‘rnatilmadi. Internet va brauzer sozlamalarini tekshiring.', model: 'Gemini modeli topilmadi. Model nomini va API kaliti ruxsatlarini tekshiring.', invalid: 'Gemini so‘rovni qabul qilmadi. API sozlamalarini tekshiring.' },
         ru: { prompt: 'Введите ключ Gemini API:', key: 'Проверьте ключ Gemini API.', empty: 'Gemini вернул пустой ответ.', unavailable: 'Gemini временно перегружен (503). Повторите попытку позже.', network: 'Не удалось связаться с Gemini. Проверьте интернет и настройки браузера.', model: 'Модель Gemini не найдена. Проверьте её имя и доступ ключа.', invalid: 'Gemini отклонил запрос. Проверьте настройки API.' },
@@ -145,7 +151,7 @@
             }).filter(function (s) { return s.content.length; });
     }
     async function askGemini(input, system, onFallback, historyModel) {
-        if (!geminiKey) geminiKey = (window.prompt(geminiMessages[lang].prompt) || '').trim();
+        if (!geminiKey) rememberGeminiKey(window.prompt(geminiMessages[lang].prompt) || '');
         if (!geminiKey) throw apiError('cancelled');
         var url = 'https://generativelanguage.googleapis.com/v1beta/interactions';
         var options = {
@@ -177,9 +183,9 @@
             var message = data && data.error && (data.error.message || data.error) || '';
             if (res.status === 429) throw apiError('rate');
             if (res.status === 401 || /api.?key.*(invalid|not valid|expired)|(?:invalid|expired).*api.?key/i.test(String(message))) {
-                geminiKey = ''; throw apiError('key');
+                rememberGeminiKey(''); throw apiError('key');
             }
-            if (res.status === 403) { geminiKey = ''; throw apiError('denied'); }
+            if (res.status === 403) { rememberGeminiKey(''); throw apiError('denied'); }
             if (res.status === 404) throw apiError('model');
             throw apiError('invalid');
         }
