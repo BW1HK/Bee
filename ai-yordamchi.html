@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Yordamchi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mesh" aria-hidden="true"></div>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-menu" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 1-8 8H5l1.5-3A8 8 0 1 1 20 11Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  </svg>
+  <div id="ov" aria-hidden="true"></div>
+  <aside id="dr" aria-label="Chatlar kutubxonasi">
+    <div class="sidebar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 44"><path d="M20 2 37 11.8v20.4L20 42 3 32.2V11.8Z"/><path d="M20 11c-2 5-8 9-8 15a8 8 0 0 0 16 0c0-6-6-10-8-15Z"/></svg>
+      </span>
+      <div class="brand-copy"><strong data-i="title">AI Yordamchi</strong><span>Bee AI</span></div>
+      <button class="ib close-drawer" id="cl" type="button" aria-label="Yopish"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <button id="nw" type="button"><svg><use href="#i-plus"/></svg><span data-i="new">+ Yangi suhbat</span></button>
+    <div class="list-heading" data-i="recent">Suhbatlar</div>
+    <div id="ls"></div>
+    <div class="local-note"><svg><use href="#i-lock"/></svg><span data-i="local">Qurilmada saqlanadi</span></div>
+  </aside>
+  <main class="workspace">
+    <header>
+      <div class="header-left">
+        <button class="ib open-drawer" id="mn" type="button" aria-label="Chatlar kutubxonasi" aria-controls="dr" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+        <div class="header-copy"><span class="eyebrow" data-i="title">AI Yordamchi</span><h1 id="chat-title">Yangi suhbat</h1></div>
+      </div>
+      <div class="hr">
+        <button class="ib lang" id="lg" type="button" aria-haspopup="listbox" aria-expanded="false">UZ ▾</button>
+        <div class="lm" id="lm" role="listbox"></div>
+      </div>
+    </header>
+    <div id="log" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <footer>
+      <div class="box">
+        <textarea id="in" rows="1" data-ph="ph" aria-label="Xabar"></textarea>
+        <button id="send" type="button" aria-label="Yuborish"><svg><use href="#i-send"/></svg></button>
+      </div>
+      <div class="note" data-i="note"></div>
+      <div id="storage-warning" class="storage-warning" role="status" hidden></div>
+    </footer>
+  </main>
+  <script src="./index.js"></script>
+</body>
+</html>
