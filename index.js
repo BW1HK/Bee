@@ -11,7 +11,7 @@
             st: ["Расскажи, что такое Python и зачем он нужен", "Помоги написать мотивационное письмо для работы", "Объясни простыми словами, как работает интернет"], next: "EN"
         },
         en: {
-            title: "AI Assistant", lib: "Chat library", new: "+ New chat", hello: "Hello! What shall we talk about?", sub: "Ask a question and I’ll answer.", ph: "How can I help you today?", note: "AI can make mistakes. Check important information.", empty: "No saved chats yet.", untitled: "New chat", del: "Delete", rate: "Too many requests. Wait a moment and try again.", denied: "Permission to use AI was not granted.", err: "Something went wrong. Please try again.",
+            title: "dev-core AI Assistant", lib: "Chat library", new: "+ New chat", hello: "Hello! What shall we talk about?", sub: "Ask a question and I’ll answer.", ph: "How can I help you today?", note: "AI can make mistakes. Check important information.", empty: "No saved chats yet.", untitled: "New chat", del: "Delete", rate: "Too many requests. Wait a moment and try again.", denied: "Permission to use AI was not granted.", err: "Something went wrong. Please try again.",
             sys: "You are a friendly AI assistant who answers clearly and accurately. Reply in the language the user writes in (mostly English). Keep answers short and easy to understand.",
             st: [], next: "UZ"
         }
